@@ -49,7 +49,10 @@ jobs:
             fi
             
             git fetch origin production
-            git checkout -B production origin/production
+            # -f: GitHub's copy of every tracked file wins. cPanel rewrites
+            # .htaccess on PHP version changes, which made plain checkout abort.
+            # .env is not tracked, so it is never touched.
+            git checkout -f -B production origin/production
             git clean -fd -e .env
 
             
