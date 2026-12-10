@@ -1,5 +1,6 @@
 RewriteEngine On
 RewriteBase /
+RewriteRule (^|/)\.(?!well-known/) - [F,L]
 
 # Proxy all requests to Node.js backend
 RewriteCond %{REQUEST_FILENAME} !-f
